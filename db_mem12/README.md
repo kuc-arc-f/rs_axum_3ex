@@ -38,4 +38,3 @@ cargo build --release
 ./start.sh
 ```
 
-***
