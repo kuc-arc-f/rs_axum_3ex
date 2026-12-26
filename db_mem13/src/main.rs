@@ -74,6 +74,7 @@ async fn main() {
     // ルーティングの設定
     let app = Router::new()
         .route("/api/update", post(update))
+        .route("/api/signup", post(mod_handle::user_create))
         .route("/api/user_login", post(api_user_login::user_login))
         .route("/api/user_get", post(api_user_login::user_get))
         .route("/api/user_get_one", post(api_user_login::user_get_one))
@@ -82,9 +83,7 @@ async fn main() {
         .route("/api/chat_list", post(api_chat::select_handle))
         .route("/api/chat_post_list", post(api_chat_post::list))
         .route("/api/chat_thread_list", post(api_chat_thread::list))
-        //api_chat_thread
         //.route("/api/select", post(mod_handle::select_handle))
-        //.route("/api/signup", post(mod_handle::user_create))
         //.route("/api/login", post(mod_handle::user_login))
         .with_state(state);
 

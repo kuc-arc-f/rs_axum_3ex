@@ -201,7 +201,7 @@ pub async fn user_get(
     println!("user_ct={}", user_ct);
     println!("db_pass={}", &db_pass);
     if user_ct > 0 {
-        return (StatusCode::BAD_REQUEST , "error, user_ct = 0".to_string());
+        return (StatusCode::BAD_REQUEST , "error, user_count > 0".to_string());
     }
     (StatusCode::OK, "".to_string())
 }
