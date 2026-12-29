@@ -135,8 +135,11 @@ async fn update(
 ) -> (StatusCode, String) {
     let conn = state.lock().unwrap();    
     println!("payload.sql={}", &payload.sql);
+    let replaced = payload.sql.replace("<br>", "\n"); // スペースに置換（削除なら ""）
+    println!("{}", replaced); // 1行目 2行目 3行目
+
     conn.execute(
-        &payload.sql,
+        &replaced,
         [],
     )
     .unwrap();
